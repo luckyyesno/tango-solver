@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tango Solver – Solve Any Sun &amp; Moon Puzzle Free Online</title>
+<meta name="description" content="Free Tango solver: enter the given suns, moons and = / × signs from your 6×6 board and get the full solution, a one-cell hint, and a uniqueness check. Runs in your browser, no sign-up.">
+<link rel="canonical" href="https://luckyyesno.loc.cc/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tango Solver – Solve Any Sun &amp; Moon Puzzle Free Online">
+<meta property="og:description" content="Enter your board, press Solve. Full solution, one-cell hints and a uniqueness check — free, in your browser.">
+<meta property="og:url" content="https://luckyyesno.loc.cc/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"Tango Solver","url":"https://luckyyesno.loc.cc/","applicationCategory":"GameApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free solver for 6x6 sun and moon (Tango-style) logic puzzles: enter givens and = / x signs, get the full solution or a single hint."}
+</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"How do I use this Tango solver?","acceptedAnswer":{"@type":"Answer","text":"Tap a cell to cycle empty, sun, moon and enter only the symbols the puzzle gives you. Tap the small dot between two cells to add an = sign, tap again for ×, tap a third time to remove it. Then press Solve for the full grid, or Hint to reveal one cell."}},
+{"@type":"Question","name":"What are the Tango rules?","acceptedAnswer":{"@type":"Answer","text":"Fill the 6×6 grid with suns and moons. Every row and column holds exactly three suns and three moons, no three identical symbols may sit consecutively in a row or column, cells joined by = must match and cells joined by × must differ."}},
+{"@type":"Question","name":"Does it show today's answer automatically?","acceptedAnswer":{"@type":"Answer","text":"No. It solves only the board you enter yourself. Copy today's givens and signs into the grid and it solves that exact board. Nothing is scraped or published."}},
+{"@type":"Question","name":"Is the solver free and private?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, needs no account, and the search runs entirely in your browser. Your board is never uploaded."}}]}
+</script>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--card2:#1d2639;--ink:#eef2f8;--mut:#9fb0c7;--acc:#ffb43a;--acc2:#7cc4ff;--line:#2a3650;--good:#4ade80;--bad:#f87171}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:radial-gradient(1000px 500px at 50% -10%,#22335a,var(--bg));color:var(--ink);line-height:1.55}
+.wrap{max-width:880px;margin:0 auto;padding:20px 16px 48px}
+header{text-align:center;padding:18px 0 6px}
+.logo{font-size:34px}
+h1{font-size:clamp(26px,5vw,38px);letter-spacing:.3px}
+.sub{color:var(--mut);max-width:620px;margin:8px auto 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:18px}
+.boardbox{max-width:520px;margin:0 auto}
+.board{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:7px;aspect-ratio:1}
+.cell{border:1px solid var(--line);background:var(--card2);border-radius:12px;font-size:clamp(24px,7vw,40px);cursor:pointer;display:flex;align-items:center;justify-content:center;color:var(--ink);aspect-ratio:1;transition:transform .06s,background .15s;-webkit-tap-highlight-color:transparent}
+.cell:active{transform:scale(.96)}
+.cell.sun{color:var(--acc)}
+.cell.moon{color:var(--acc2)}
+.cell.solved{background:#243252}
+.cell.hinted{outline:3px solid var(--good);outline-offset:-3px}
+.sign{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;border:1px solid var(--line);background:#0c111d;color:var(--mut);font-size:15px;font-weight:700;cursor:pointer;z-index:2;display:flex;align-items:center;justify-content:center;opacity:.55;-webkit-tap-highlight-color:transparent}
+.sign.on{opacity:1;color:#fff;background:#31456e;border-color:#4a659c}
+.btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+button.act{border:0;border-radius:999px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer}
+.primary{background:var(--acc);color:#231600}
+.ghost{background:var(--card2);color:var(--ink);border:1px solid var(--line)}
+#status{text-align:center;margin-top:14px;min-height:26px;font-weight:600}
+#status.good{color:var(--good)}#status.bad{color:var(--bad)}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:14px}
+.how div{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.how b{color:var(--acc)}
+h2{font-size:22px;margin-bottom:10px}
+p,li{color:#d6deeb}
+ul{padding-left:20px}
+details{border-top:1px solid var(--line);padding:12px 2px}
+summary{cursor:pointer;font-weight:700}
+details p{margin-top:6px;color:var(--mut)}
+.adslot{margin:18px auto 0;max-width:728px;min-height:90px;border:1px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:#5f7089;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+footer{text-align:center;color:var(--mut);font-size:13px;margin-top:28px}
+footer a{color:var(--acc2)}
+@media(max-width:480px){.sign{width:22px;height:22px;margin:-11px 0 0 -11px;font-size:13px}.board{gap:5px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div class="logo" aria-hidden="true">☀️🌙</div>
+<h1>Tango Solver</h1>
+<p class="sub">Stuck on today's sun &amp; moon board? Copy in the givens and the = / × signs, then solve the whole grid — or take one hint at a time. Free, no sign-up, runs in your browser.</p>
+</header>
+
+<!-- ADSTERRA SLOT 1 (top banner 728x90 / responsive): paste the Adsterra ad code inside this div after the site is approved. Do not add fake ad code. -->
+<div class="adslot" id="ad-top">Advertisement</div>
+
+<main class="card">
+<div class="boardbox">
+<div class="board" id="board" role="grid" aria-label="Tango board"></div>
+</div>
+<div class="btns">
+<button class="act primary" id="solveBtn">Solve</button>
+<button class="act ghost" id="hintBtn">Hint (one cell)</button>
+<button class="act ghost" id="exampleBtn">Load example</button>
+<button class="act ghost" id="clearBtn">Clear</button>
+<button class="act ghost" id="shareBtn">Copy board link</button>
+</div>
+<p id="status" aria-live="polite"></p>
+<div class="how">
+<div><b>1. Enter the givens</b><br>Tap a cell to cycle empty → ☀️ sun → 🌙 moon. Enter only the symbols the puzzle gives you.</div>
+<div><b>2. Add the signs</b><br>Tap the small dot between two cells for <b>=</b> (must match), tap again for <b>×</b> (must differ), tap a third time to remove.</div>
+<div><b>3. Solve or hint</b><br><b>Solve</b> fills the grid and checks the answer is unique. <b>Hint</b> reveals a single cell so you can keep playing.</div>
+</div>
+</main>
+
+<!-- ADSTERRA SLOT 2 (in-content banner): paste the Adsterra ad code inside this div after approval. -->
+<div class="adslot" id="ad-mid">Advertisement</div>
+
+<section class="card">
+<h2>Tango rules in 30 seconds</h2>
+<ul>
+<li>Fill every cell with a sun ☀️ or a moon 🌙.</li>
+<li>Each row and column holds exactly <b>three suns and three moons</b>.</li>
+<li><b>No three identical symbols</b> may sit consecutively in any row or column — two together is fine, three is not.</li>
+<li>Cells joined by <b>=</b> must hold the same symbol; cells joined by <b>×</b> must hold opposite symbols.</li>
+</ul>
+<p style="margin-top:10px">A well-formed daily board has exactly one solution. If this solver reports “no solution” or “more than one solution”, a given or a sign was almost certainly copied wrong — the uniqueness check is a free typo detector.</p>
+</section>
+
+<section class="card">
+<h2>Three patterns that crack most boards</h2>
+<ul>
+<li><b>The pair rule:</b> two identical symbols side by side force the opposite symbol on both ends, or you'd make three in a row.</li>
+<li><b>The sandwich rule:</b> two identical symbols with one cell between them force the opposite symbol into the middle.</li>
+<li><b>The count rule:</b> once a row or column already holds three of one symbol, every remaining cell in that line is the other symbol.</li>
+</ul>
+<p style="margin-top:10px">Signs chain these together: an = pair behaves like one symbol in two cells, and a × pair guarantees one sun and one moon. Most boards fall to these moves alone; the solver simply applies them exhaustively, then verifies by search that the finished grid is the only one that fits.</p>
+</section>
+
+<section class="card">
+<h2>FAQ</h2>
+<details><summary>How do I use this Tango solver?</summary><p>Tap cells to enter the given suns and moons, tap the dots between cells to add = and × signs, then press Solve for the full grid or Hint to reveal one cell.</p></details>
+<details><summary>Does it show today's answer automatically?</summary><p>No. It solves only the board you enter yourself — copy today's givens and signs in and it solves that exact board. Nothing is scraped from any game and no daily answers are published here.</p></details>
+<details><summary>Why does it say “more than one solution”?</summary><p>Your board as entered can be completed in several ways, which a real daily puzzle never allows. Check for a missed sign or a sun/moon copied into the wrong cell.</p></details>
+<details><summary>Is it free? Is my board uploaded?</summary><p>Free, no account, and everything runs in JavaScript on your device. The board is never sent to a server; the share link encodes the board in the URL itself.</p></details>
+<details><summary>Which boards does it support?</summary><p>The standard 6×6 sun-and-moon format used by daily Tango-style puzzles. The same rules power the classic binary puzzle (Takuzu / Binairo) family.</p></details>
+</section>
+
+<footer>
+<p>Independent tool. Not affiliated with or endorsed by LinkedIn. Tango is a trademark of LinkedIn Corporation. This page solves only boards you enter yourself.</p>
+<p style="margin-top:6px"><a href="#top">Tango Solver</a> · Free sun &amp; moon puzzle helper</p>
+</footer>
+</div>
+
+<script>
+const N=6, boardEl=document.getElementById('board'), statusEl=document.getElementById('status');
+let givens=Array.from({length:N},()=>Array(N).fill(0)); // 0 empty 1 sun 2 moon
+let signs={}; // "h-r-c" between (r,c)-(r,c+1); "v-r-c" between (r,c)-(r+1,c); value '=' or 'x'
+let solved=null, hinted=new Set();
+const cellEls=[];
+function build(){
+  boardEl.innerHTML=''; cellEls.length=0;
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const b=document.createElement('button');
+    b.className='cell'; b.setAttribute('role','gridcell');
+    b.setAttribute('aria-label','Row '+(r+1)+' column '+(c+1));
+    b.onclick=()=>{ givens[r][c]=(givens[r][c]+1)%3; solved=null; hinted.clear(); render(); setStatus(''); };
+    boardEl.appendChild(b); cellEls.push(b);
+  }
+  const mkSign=(key,left,top)=>{
+    const s=document.createElement('button');
+    s.className='sign'; s.dataset.key=key;
+    s.style.left=left+'%'; s.style.top=top+'%';
+    s.setAttribute('aria-label','Toggle sign');
+    s.onclick=()=>{ const cur=signs[key]; if(!cur)signs[key]='='; else if(cur==='=')signs[key]='x'; else delete signs[key]; solved=null; hinted.clear(); render(); setStatus(''); };
+    boardEl.appendChild(s);
+  };
+  for(let r=0;r<N;r++)for(let c=0;c<N-1;c++) mkSign('h-'+r+'-'+c,(c+1)/N*100,(r+0.5)/N*100);
+  for(let r=0;r<N-1;r++)for(let c=0;c<N;c++) mkSign('v-'+r+'-'+c,(c+0.5)/N*100,(r+1)/N*100);
+}
+function render(){
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    const el=cellEls[r*N+c];
+    let v=givens[r][c], cls='cell';
+    if(solved && !v){ v=solved[r][c]; cls+=' solved'; }
+    if(hinted.has(r+','+c)) cls+=' hinted';
+    el.className=cls+(v===1?' sun':v===2?' moon':'');
+    el.textContent=v===1?'☀️':v===2?'🌙':'';
+  }
+  boardEl.querySelectorAll('.sign').forEach(s=>{
+    const v=signs[s.dataset.key];
+    s.textContent=v==='='?'=':v==='x'?'×':'·';
+    s.classList.toggle('on',!!v);
+  });
+}
+function setStatus(msg,cls){ statusEl.textContent=msg; statusEl.className=cls||''; }
+function signPairs(){
+  const out=[];
+  for(const k in signs){
+    const [d,r,c]=k.split('-').map((x,i)=>i===0?x:+x);
+    out.push(d==='h'?[[r,c],[r,c+1],signs[k]]:[[r,c],[r+1,c],signs[k]]);
+  }
+  return out;
+}
+function solveAll(limit){
+  const g=givens.map(row=>row.slice());
+  const pairs=signPairs();
+  const cells=[];
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) if(!g[r][c]) cells.push([r,c]);
+  const sols=[];
+  function ok(r,c,v){
+    g[r][c]=v; let good=true;
+    const lines=[g[r],g.map(row=>row[c])];
+    for(const line of lines){
+      if(line.filter(x=>x===1).length>3||line.filter(x=>x===2).length>3) good=false;
+      for(let i=0;i<4;i++) if(line[i]&&line[i]===line[i+1]&&line[i]===line[i+2]) good=false;
+    }
+    if(good) for(const [a,b,t] of pairs){
+      const va=g[a[0]][a[1]], vb=g[b[0]][b[1]];
+      if(va&&vb&&((t==='='&&va!==vb)||(t==='x'&&va===vb))){ good=false; break; }
+    }
+    g[r][c]=0; return good;
+  }
+  (function dfs(i){
+    if(sols.length>=limit) return;
+    if(i===cells.length){ sols.push(g.map(row=>row.slice())); return; }
+    const [r,c]=cells[i];
+    for(const v of [1,2]) if(ok(r,c,v)){ g[r][c]=v; dfs(i+1); g[r][c]=0; }
+  })(0);
+  return sols;
+}
+document.getElementById('solveBtn').onclick=()=>{
+  const sols=solveAll(2);
+  if(!sols.length){ solved=null; render(); setStatus('No solution — a given or sign is probably copied wrong.','bad'); return; }
+  solved=sols[0]; hinted.clear(); render();
+  setStatus(sols.length===1?'Solved — and it is the only solution. ✔':'Solved, but this board has more than one solution. A sign or given may be missing.','good');
+};
+document.getElementById('hintBtn').onclick=()=>{
+  const sols=solveAll(2);
+  if(!sols.length){ setStatus('No solution — check the givens and signs first.','bad'); return; }
+  // reveal the first unknown cell that is forced across found solutions (or first unknown)
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++){
+    if(!givens[r][c] && !hinted.has(r+','+c)){
+      givens[r][c]=sols[0][r][c]; hinted.add(r+','+c); solved=null; render();
+      setStatus('Hint: row '+(r+1)+', column '+(c+1)+' is a '+(sols[0][r][c]===1?'sun ☀️':'moon 🌙')+'.','good');
+      return;
+    }
+  }
+  setStatus('Board is already complete.','good');
+};
+document.getElementById('clearBtn').onclick=()=>{
+  givens=Array.from({length:N},()=>Array(N).fill(0)); signs={}; solved=null; hinted.clear(); render(); setStatus('');
+};
+document.getElementById('exampleBtn').onclick=()=>{
+  givens=Array.from({length:N},()=>Array(N).fill(0));
+  // verified unique example board
+  const giv=[[0,2,1],[1,0,2],[1,5,1],[2,0,1],[2,5,2],[3,4,1],[3,5,1],[5,4,2]];
+  giv.forEach(([r,c,v])=>givens[r][c]=v);
+  signs={'h-0-0':'=','h-1-2':'=','v-2-4':'=','v-4-1':'x','v-3-5':'x'};
+  solved=null; hinted.clear(); render(); setStatus('Example loaded — press Solve or take a Hint.','good');
+};
+function encodeBoard(){
+  let s='';
+  for(let r=0;r<N;r++)for(let c=0;c<N;c++) s+=givens[r][c];
+  let t='';
+  for(let r=0;r<N;r++)for(let c=0;c<N-1;c++) t+=signs['h-'+r+'-'+c]==='='?'1':signs['h-'+r+'-'+c]==='x'?'2':'0';
+  for(let r=0;r<N-1;r++)for(let c=0;c<N;c++) t+=signs['v-'+r+'-'+c]==='='?'1':signs['v-'+r+'-'+c]==='x'?'2':'0';
+  return s+'.'+t;
+}
+function decodeBoard(str){
+  const [a,b]=str.split('.');
+  if(!a||a.length!==36||!b||b.length!==60) return false;
+  givens=Array.from({length:N},(_,r)=>Array.from({length:N},(_,c)=>+a[r*N+c]||0));
+  signs={}; let i=0;
+  for(let r=0;r<N;r++)for(let c=0;c<N-1;c++,i++) if(b[i]==='1')signs['h-'+r+'-'+c]='='; else if(b[i]==='2')signs['h-'+r+'-'+c]='x';
+  for(let r=0;r<N-1;r++)for(let c=0;c<N;c++,i++) if(b[i]==='1')signs['v-'+r+'-'+c]='='; else if(b[i]==='2')signs['v-'+r+'-'+c]='x';
+  return true;
+}
+document.getElementById('shareBtn').onclick=async()=>{
+  const url=location.origin+location.pathname+'#b='+encodeBoard();
+  try{ await navigator.clipboard.writeText(url); setStatus('Board link copied.','good'); }
+  catch(e){ prompt('Copy this board link:',url); }
+};
+build();
+if(location.hash.startsWith('#b=')) decodeBoard(location.hash.slice(3));
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://luckyyesno.loc.cc/sitemap.xml
